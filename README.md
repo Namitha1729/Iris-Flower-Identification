@@ -11,9 +11,10 @@ An interactive Iris Flower Classification System built using the K-Nearest Neigh
 ## Project Demo
 
 <p align="center">
-  <img src="assets/iris-demo.gif" alt="Iris Flower Identification System Demo" width="800">
+  <img src="iris-frontend/iris-botanical-frontend/ScreenRecording2026-12-30193350-ezgif.com-video-to-gif-converter"
+       alt="Iris Flower Identification Demo"
+       width="800">
 </p>
-
 ---
 
 ## 1. Project Overview
