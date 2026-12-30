@@ -4,6 +4,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 
@@ -15,13 +16,26 @@ app = FastAPI(
 )
 
 
-# 2. Load the trained KNN pipeline
+# 2. Enable CORS for the React frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# 3. Load the trained KNN pipeline
 MODEL_PATH = Path(__file__).parent / "iris_knn_model.pkl"
 
 model = joblib.load(MODEL_PATH)
 
 
-# 3. Define the input structure
+# 4. Define the input structure
 class FlowerMeasurements(BaseModel):
 
     sepal_length: float = Field(gt=0, allow_inf_nan=False)
@@ -30,7 +44,7 @@ class FlowerMeasurements(BaseModel):
     petal_width: float = Field(gt=0, allow_inf_nan=False)
 
 
-# 4. Define species IDs
+# 5. Define species IDs
 SPECIES_IDS = {
     "iris-setosa": 0,
     "iris-versicolor": 1,
@@ -38,7 +52,7 @@ SPECIES_IDS = {
 }
 
 
-# 5. Health check endpoint
+# 6. Health check endpoint
 @app.get("/health")
 def health_check():
 
@@ -48,7 +62,7 @@ def health_check():
     }
 
 
-# 6. Model information endpoint
+# 7. Model information endpoint
 @app.get("/model-info")
 def model_info():
 
@@ -66,7 +80,7 @@ def model_info():
     }
 
 
-# 7. Prediction endpoint
+# 8. Prediction endpoint
 @app.post("/predict")
 def predict_flower(data: FlowerMeasurements):
 
