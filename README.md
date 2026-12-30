@@ -130,22 +130,14 @@ pip install numpy pandas scikit-learn matplotlib
 python src/knn_model.py
 ```
 
-## 10. Team Members
-
-| S.No | Name | Responsibility |
-|---|---|---|
-| 1 | Namitha S | Dataset Preparation |
-| 2 | Monica M S | KNN Model Development |
-| 3 | Nethra | Testing and Evaluation |
-
-## 11. Future Enhancements
+## 10. Future Enhancements
 
 - Develop an interactive user interface.
 - Improve classification performance through parameter tuning.
 - Visualize classification results.
 - Extend the model to additional flower datasets.
 
-## 12. Conclusion
+## 11. Conclusion
 
 This project demonstrates the application of the K-Nearest Neighbors algorithm for Iris flower classification. It provides practical knowledge of Machine Learning, dataset preprocessing, classification and model evaluation.
 
