@@ -17,15 +17,14 @@ app = FastAPI(
 
 
 # 2. Enable CORS for the React frontend
-
-# 2. Enable CORS for the React frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://iris-flower-identification-dqi7.vercel.app",
-    ],
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://iris-flower-identification-dqi7.vercel.app",
+    "https://iris-flower-identification-dqi7-ky6bv9won-ms04monicas-projects.vercel.app",
+],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
